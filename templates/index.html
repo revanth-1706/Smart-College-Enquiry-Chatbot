@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart College Enquiry Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <div class="shell">
+    <aside class="card sidebar" aria-label="Authentication panel">
+      <div class="brand-wrap">
+        <div class="brand">
+          <div class="badge" aria-hidden="true">
+            <span class="badge-icon"></span>
+          </div>
+          <div>
+            <h1>Smart College Enquiry</h1>
+            <p>AI assistant for campus information</p>
+          </div>
+        </div>
+        <div class="subtitle">Sign in to ask about courses, departments, admissions, and campus updates.</div>
+      </div>
+
+      <div class="pill" id="sessionPill">
+        <span class="dot" id="pillDot"></span>
+        <span id="pillText">Not logged in</span>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="loginBox">
+        <div class="small title">Account access</div>
+
+        <div class="modeRow">
+          <button class="secondary" id="modeLoginBtn" type="button">Login</button>
+          <button class="secondary" id="modeRegisterBtn" type="button">Create</button>
+        </div>
+
+        <label>Role</label>
+        <select id="role">
+          <option value="student">Student</option>
+          <option value="faculty">Faculty</option>
+        </select>
+
+        <label>Username</label>
+        <input id="username" placeholder="Enter username" />
+
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Enter password" />
+
+        <div class="btnRow">
+          <button id="loginBtn">Login</button>
+          <button id="registerBtn">Create account</button>
+          <button class="danger" id="logoutBtn">Logout</button>
+        </div>
+        <div class="toast" id="toast"></div>
+      </div>
+    </aside>
+
+    <main class="card main" aria-label="Chat panel">
+      <div class="header">
+        <div class="header-copy">
+          <h2>Conversation</h2>
+          <div class="meta">Ask questions naturally and get concise campus answers.</div>
+        </div>
+        <div class="chat-status" id="chatStatus">Ready</div>
+      </div>
+
+      <div class="chat" id="chat" aria-live="polite"></div>
+
+      <div class="composer" role="group" aria-label="Message composer">
+        <div class="inputWrap">
+          <span class="inputIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a4 4 0 0 1-4 4H7l-4 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+            </svg>
+          </span>
+          <input id="message" placeholder="Type your question..." autocomplete="off" />
+        </div>
+        <button id="sendBtn" aria-label="Send message">
+          <span>Send</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
